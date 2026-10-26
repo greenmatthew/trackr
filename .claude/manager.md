@@ -41,18 +41,3 @@ worker's (skill `task-board`, End of a run). Both are gitignored.
 - Task agents still never push, and `just docs::publish` stays the user's (skill `task-board`,
   Finish a task, step 5).
 - Allowed by `.claude/settings.local.json` (`git push *`).
-
-## Lease
-Trackr's emulator and dev stack (Postgres, Ollama, backend, frontend) are the heaviest things on
-this machine, so Trackr takes turns with the other enrolled projects (skill `manager`, Machine
-lease).
-
-```toml
-name = "trackr"
-teardown = ["just stop", "dotnet build-server shutdown"]
-```
-
-`just stop` takes the dev stack down and stops the emulator, keeping the database, images and
-build output. `dotnet build-server shutdown` also stops build servers first started from the
-user's terminal, which carry no session to sweep. The sweep catches the rest: `dotnet watch`,
-anything an agent started and left running.
