@@ -1,13 +1,9 @@
-# The Android app.
+# The Android app: building it, testing it, running it.
 #
-# Verbs only. Every individual step - install, launch, logs, screenshots, the UI dump, pairing,
-# USB forwarding - is a subcommand of a script in scripts/, because a recipe is a poor place
-# for anything that branches or takes input:
-#
-#   ./scripts/app.sh        building, and driving the installed app
-#   ./scripts/device.sh     adb, devices, pairing, the port tunnel
-#
-# Run either with no arguments for its own help.
+# Everything about a device is `droidctl`, which reads .droidctl.toml at the repository root: the
+# emulator (`droidctl up`, `down`), the installed app (`launch`, `stop`, `reset`, `logcat`), and
+# what is on its screen (`ui`, `tap`, `screenshot`). `droidctl --help` lists it all. Nothing here
+# wraps those, and nothing here calls adb.
 #
 # `just` shows the LAST comment line above a recipe as its `--list` description, and echoes any
 # comment left inside a recipe body when it runs. So longer explanations sit above the recipe,
@@ -17,44 +13,27 @@
 # root - so every relative path below would be wrong without this.
 set working-directory := '..'
 
-APP := "./scripts/app.sh"
-DEVICE := "./scripts/device.sh"
+# Named after ApplicationId in Trackr.Mobile.csproj, as `app` in .droidctl.toml is.
+APK := "src/Trackr.Mobile/bin/Debug/net10.0-android/gg.matthewgreen.trackr-Signed.apk"
 
 _default:
     @just --list mobile
 
-# Works the same on the emulator and on a phone. If nothing is connected it asks what to use
-# and walks through pairing or booting; with several connected it asks which. Set
-# ANDROID_SERIAL to skip the question.
+# The emulator must be running: `droidctl up`. `droidctl run` installs, tunnels port 8000 to the
+# dev stack, launches, and fails if the app crashes. DROIDCTL_TARGET=phone means the phone instead.
 
-# Build, install and launch. Finds or sets up a device first.
-run port="8000":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    # Assigned first, exported second. `export x=$(cmd)` reports export's exit status rather
-    # than the command's, so a failing lookup would sail past set -e and target the wrong thing.
-    serial=$({{ DEVICE }} ensure)
-    export ANDROID_SERIAL="$serial"
-    echo "Targeting $ANDROID_SERIAL"
+# Build the Debug APK, then install and launch it on the emulator.
+run: build
+    droidctl run {{ APK }}
+    @echo "In the app, the server address is  http://localhost:8000"
 
-    {{ APP }} build
-    {{ APP }} install
-    # Harmless on the emulator and essential on a phone, whose only route to the dev stack is
-    # back down the adb connection.
-    {{ DEVICE }} reverse {{ port }} >/dev/null
-    {{ APP }} launch
+# -p:AndroidPackageFormat=apk rather than the default .aab: an APK is what a device installs, and
+# a bundle would need bundletool in between for no benefit on a sideload. `droidctl env` is where
+# the Android SDK and JDK 17 are; .NET for Android accepts no newer JDK.
 
-    echo ""
-    echo "In the app, the server address is  http://localhost:{{ port }}"
-    case "$ANDROID_SERIAL" in
-        emulator-*) echo "(http://10.0.2.2:{{ port }} works there too.)" ;;
-    esac
-
-# `just mobile::build release` for the Release APK, `build core` for the Core library alone.
-
-# Build the Debug APK. Self-contained, so it can just be installed.
-build kind="debug":
-    @{{ APP }} build {{ kind }}
+# Build the APK, self-contained so it can just be installed. `just mobile::build Release` too.
+build configuration="Debug":
+    eval "$(droidctl env)" && dotnet build src/Trackr.Mobile -c {{ configuration }} -p:AndroidPackageFormat=apk
 
 # Run the view-model tests. No emulator, no Android SDK, no Docker.
 test:

@@ -5,8 +5,8 @@
 #   just mobile::run  ... or the mobile one
 #
 # Split into modules because the halves have genuinely different toolchains and inner loops:
-# the server is Docker and `dotnet watch`, the app is the Android SDK, and the emulator is a
-# machine to run the app on rather than part of it. Recipes that span everything stay here.
+# the server is Docker and `dotnet watch`, the app is the Android SDK. Recipes that span
+# everything stay here. The emulator and the phone have no recipes: they are `droidctl`'s.
 #
 # Module files live in `just/`. They are not in src/Trackr.Api or src/Trackr.Mobile because
 # neither module maps to a single project - `server` covers the API, the web app and the
@@ -25,7 +25,6 @@
 
 mod server 'just/server.just'
 mod mobile 'just/mobile.just'
-mod emulator 'just/emulator.just'
 mod docs 'just/docs.just'
 
 # The full listing is short enough to be useful because the modules hold verbs only. The
@@ -41,22 +40,21 @@ help:
     @echo "Lower-level steps live in scripts/, which the recipes above wrap."
     @echo "Run one with no arguments for its own help:"
     @echo ""
-    @echo "    scripts/app.sh        build the app; install, launch, log, screenshot, dump its UI"
-    @echo "    scripts/device.sh     find a device; pair, connect, USB-forward, tunnel a port"
-    @echo "    scripts/emulator.sh   start, stop, wipe, create or delete the emulator"
     @echo "    scripts/server.sh     the dev stack, its logs and database, and EF migrations"
     @echo "    scripts/board.py      the task board: validate, list, ready, next, new, move, show"
+    @echo ""
+    @echo "The emulator, the phone and the installed app are droidctl's: droidctl --help"
 
 # --- everyday workflow ----------------------------------------------------------------------
 # The three recipes below are all most sessions need. Everything else is in the modules.
 
 # Every step is safe to re-run: `docker compose up -d` is a no-op when the stack is already
-# healthy, and the emulator script exits early if one is already running.
+# healthy, and `droidctl up` starts nothing when the emulator is already running.
 
 # Start a working session: dev stack, emulator with a window, app built and launched.
 dev:
     just server::up
-    just emulator::show
+    droidctl up --window
     just mobile::run
     @echo ""
     @echo "  Web      http://localhost:8000"
@@ -65,7 +63,7 @@ dev:
 # Stop the dev stack and the emulator, keeping the database, images and build output.
 stop:
     -just server::down
-    -just emulator::down
+    -droidctl down
     @echo "Stopped. Data, images and build output are untouched - 'just clean-all' removes those."
 
 # --- whole solution -------------------------------------------------------------------------
@@ -138,32 +136,35 @@ clean:
 # Remove everything this project put on the machine: containers, volumes, images, build output.
 [confirm("This deletes the dev database, this project's Docker images and ~1.4GB of build output. Continue? (y/N)")]
 clean-all:
-    -just emulator::down
+    -droidctl down
     -just server::reset
     -./scripts/server.sh images
     @find . -type d \( -name bin -o -name obj \) -prune -exec rm -rf {} + 2>/dev/null || true
     @echo ""
     @echo "Gone: containers, the dev database, trackr images, and all bin/obj."
     @echo "Kept: the postgres base image (slow to re-pull), the Android SDK, and the"
-    @echo "      trackr-test AVD (~2GB). Remove the AVD with: just emulator::clean-all"
+    @echo "      trackr-s22 AVD. Remove the AVD with: droidctl avd delete"
 
 restore:
     dotnet restore Trackr.slnx
 
-# The AVD line is prefixed with '-' because the Android SDK is optional: someone working on
-# the backend alone should not have `setup` fail at them over an emulator they will not run.
+# The Android side is only named, not done: someone working on the backend alone needs none of it.
+# `droidctl up` makes the emulator's AVD itself, the first time.
 
 # Everything a fresh checkout needs before anything else will work.
 setup:
     dotnet tool restore
     dotnet restore Trackr.slnx
-    -./scripts/emulator.sh create
     @echo ""
-    @echo "For the Android app you also need the maui-android workload, the Android SDK and"
-    @echo "JDK 17. See the README. Check what is present with: just doctor"
+    @echo "For the Android app you also need droidctl, the Android SDK (droidctl setup installs"
+    @echo "it), JDK 17 and the maui-android workload. Check what is present with: just doctor"
 
-# What is installed, what is running, and what is plugged in.
+# `droidctl doctor` covers the emulator, the SDK and the JDK; the .NET workload is the one part of
+# the Android toolchain it does not know. An empty list there is what NETSDK1147 means.
+
+# What is installed and what is running.
 doctor:
-    @./scripts/device.sh doctor
+    -@droidctl doctor
     @echo ""
+    -@dotnet workload list
     -@./scripts/server.sh ps

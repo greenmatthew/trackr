@@ -275,6 +275,9 @@ task board (§9), one per task that settles something worth recording.
   unwatched retry safe, why the client stamps the time it was approved, refused versus undelivered,
   why discarding is the only way a meal is lost, and why connectivity is a trigger and never a
   verdict.
+- [19-droidctl.md](docs/decisions/19-droidctl.md) — `droidctl` for every device: why no recipe wraps
+  it, why the emulator is the default target and the phone is only ever named, one server address
+  for both, and why the .NET SDK is not pinned.
 
 ---
 
@@ -553,42 +556,42 @@ directory is the status — `backlog/`, `in-progress/`, `needs-user/`, `done/`, 
 
 ## 11. Working in this repository (for Claude Code)
 
-Claude Code runs in **WSL**. How to build, run the stack, drive the emulator and connect a
-phone is in the wiki — [Development-Environment](wiki/Development-Environment.md),
-[Building](wiki/Building.md), [Testing-the-Android-App](wiki/Testing-the-Android-App.md).
-**Prefer the `just` recipes**; they carry environment and flags that are easy to forget.
+How to build, run the stack, drive the emulator and connect a phone is in the wiki —
+[Development-Environment](wiki/Development-Environment.md), [Building](wiki/Building.md),
+[Testing-the-Android-App](wiki/Testing-the-Android-App.md). **Prefer the `just` recipes**; they
+carry environment and flags that are easy to forget.
 
 What is a constraint rather than a how-to:
 
 - **`just` holds verbs; `scripts/` holds steps.** The justfiles carry build / run / test /
   clean / up / down and little else, deliberately — a task runner listing sixty recipes is one
   nobody reads. Everything finer-grained is a subcommand of a script, each of which prints its
-  own help when run with no arguments: `app.sh` (build, install, launch, logs, `shot`, `ui`),
-  `device.sh` (pair, connect, usb, reverse, `doctor`, and `ensure`, which finds or sets up a
-  device), `emulator.sh` (the AVD), `server.sh` (the dev stack and EF migrations), `lib.sh`
-  (sourced by the rest). `just help` lists everything.
-  Two reasons this is a rule rather than a preference: recipe dependencies cannot be
-  conditional, so "get a device, whatever that takes" is not expressible; and a shebang recipe
-  is written to a temporary file before it runs, so `$1` inside one is **not** what the caller
-  passed to `just` — a trap that has already caused a real bug here. **A recipe whose body runs
-  past a few lines means the logic is in the wrong file**, and a new low-level operation is a
-  script subcommand, not a new recipe.
+  own help when run with no arguments: `server.sh` (the dev stack and EF migrations) and
+  `board.py` (the task board). `just help` lists everything.
+  This is a rule rather than a preference because a shebang recipe is written to a temporary file
+  before it runs, so `$1` inside one is **not** what the caller passed to `just` — a trap that has
+  already caused a real bug here. **A recipe whose body runs past a few lines means the logic is in
+  the wrong file**, and a new low-level operation is a script subcommand, not a new recipe.
+- **Everything about a device is `droidctl`** (user-level skill `droidctl`), the user's own command
+  line, on what `.droidctl.toml` names: never `adb`, `emulator` or `avdmanager`, and no script or
+  recipe here that wraps them. What it cannot do is reported to its board
+  (`task-board -C droidctl feedback`), not scripted around. The default target is the emulator; the
+  user's real phone is only ever `--target phone`, and only when they asked for it.
+  [19-droidctl.md](docs/decisions/19-droidctl.md).
 - **Test by actually running it.** Build the images, bring up the compose stack, hit the
   endpoints, tear it down — as part of completing each task, not as an afterthought.
-- **The WSL Docker engine is an empty, disposable sandbox.** The user's real infrastructure
-  lives elsewhere, so containers here may be created and destroyed freely. **One precaution:
-  it is intentionally logged out of Docker Hub.** Do NOT attempt to `docker login` or
-  `docker push` anywhere. Pulling public base images still works, so builds are unaffected.
+- **The Docker engine is shared with the user's other projects.** Trackr's own containers, volumes
+  and images may be created and destroyed freely (the compose project `trackr-dev`, and what the API
+  tests start); nobody else's, and never a `prune`. Do NOT `docker login` or `docker push` anywhere.
 - Prefer ephemeral test data; never point dev runs at any real/production volume. Keep dev
   config (ports, test DB creds) separate from anything deployment-related, via env files.
 - **Say which testing tier a claim of "it works" rests on.** There are three — view-model tests
   (no device), emulator, and a physical phone — and "the APK builds" and "the app runs" are
   very different statements. Say which one a claim rests on — and a task's commit says it in its
   `Verified:` trailer (skill `task-board`).
-  - **The emulator is runnable from Claude Code's own shell on this machine.** It needs the
-    invoking user in the `kvm` group and that user is; this file previously implied otherwise.
-    So "I could not run it" is not an available excuse for anything short of a physical phone.
-    `./scripts/app.sh ui` dumps the on-screen text, which beats a screenshot for asserting a label.
+  - **The emulator is runnable from Claude Code's own shell** (`droidctl up`), so "I could not run
+    it" is not an available excuse for anything short of a physical phone. `droidctl ui --labels`
+    prints the on-screen text, which beats a screenshot for asserting a label.
 - If logic cannot be covered by a view-model test, that is a sign it has leaked out of
   `Trackr.Mobile.Core` and into the MAUI project.
 

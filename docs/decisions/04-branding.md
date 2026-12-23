@@ -101,8 +101,9 @@ magick -size 1024x1024 gradient:'#38D7E5-#17B8A0' -depth 8 \
 
 `MauiIcon` and `MauiSplashScreen` output is cached in `obj/`, so `just mobile::clean` first
 or the old artwork survives the build. And **Android caches launcher icons per package** —
-`just mobile::uninstall` before reinstalling, otherwise the old icon keeps showing and reads
-as a failure that is not one. `adb shell cmd uimode night yes|no` flips the theme on device.
+`droidctl uninstall` before reinstalling, otherwise the old icon keeps showing and reads as a
+failure that is not one. `droidctl shell -- cmd uimode night yes` (or `no`) flips the theme on
+device.
 
 ## Since superseded
 

@@ -7,8 +7,8 @@ namespace Trackr.Docs.Tests;
 /// </summary>
 /// <remarks>
 /// The second check CLAUDE.md section 0 describes. Section 9 words it as "every just recipe
-/// the README mentions"; this covers CLAUDE.md and the wiki too, since a renamed recipe
-/// misleads a reader of any of them equally - and every page passes today.
+/// the README mentions"; this covers CLAUDE.md, the wiki and what an agent reads under .claude/
+/// too, since a renamed recipe misleads a reader of any of them equally.
 /// </remarks>
 public sealed class JustRecipeTests
 {
@@ -71,7 +71,7 @@ public sealed class JustRecipeTests
 
     private static IEnumerable<(string File, string Recipe)> Mentions()
     {
-        foreach (var file in DocumentationFiles())
+        foreach (var file in DocumentationFiles.All())
         {
             var markdown = RepoRoot.ReadText(file);
 
@@ -85,9 +85,9 @@ public sealed class JustRecipeTests
         }
 
         // The scripts too, because they tell a reader what to run next just as a page does - and
-        // when they are wrong nobody finds out until somebody is already stuck. Every message in
-        // scripts/device.sh naming a `just mobile::connect` recipe survived the removal of that
-        // recipe, because this test only ever read the markdown.
+        // when they are wrong nobody finds out until somebody is already stuck. A script since
+        // deleted went on naming a removed recipe in every message, because this test only ever
+        // read the markdown.
         foreach (var file in ScriptFiles())
         {
             // No markdown extraction: a shell script is code all the way down. That also means the
@@ -120,17 +120,6 @@ public sealed class JustRecipeTests
             }
 
             yield return recipe;
-        }
-    }
-
-    private static IEnumerable<string> DocumentationFiles()
-    {
-        yield return "README.md";
-        yield return "CLAUDE.md";
-
-        foreach (var page in RepoRoot.Glob("wiki", "*.md"))
-        {
-            yield return $"wiki/{System.IO.Path.GetFileName(page)}";
         }
     }
 

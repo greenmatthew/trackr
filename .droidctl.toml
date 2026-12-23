@@ -1,0 +1,18 @@
+# Trackr's Android devices, for droidctl. `droidctl target --help` has this file's format, and
+# wiki/Testing-the-Android-App.md is how the app is run and looked at with it.
+
+app = "gg.matthewgreen.trackr"
+
+# The dev stack's port. `droidctl run` and `droidctl reverse` make the device's own localhost:8000
+# this machine's, so the server address to type in the app is http://localhost:8000 on the emulator
+# and on a phone alike. `droidctl up` alone does not set it up.
+reverse = [8000]
+
+# No `grant`: the one permission the app asks for at run time is the camera, when a photo is taken,
+# and that question is part of what is being checked.
+
+# The emulator, never `phone`: a command that names no target cannot reach the user's own phone.
+default = "s22"
+
+# droidctl's own Galaxy S22+ profile and Android 16 image, as the AVD trackr-s22.
+[emulator.s22]

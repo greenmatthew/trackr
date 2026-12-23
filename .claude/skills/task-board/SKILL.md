@@ -47,7 +47,7 @@ under `tasks/in-progress/`, so list its `backlog/` and `done/` paths instead.
 ## Finish a task
 1. **`just test` green** — it validates the board, then runs the docs, mobile and API suites. Then
    the tier the change needs (CLAUDE.md §11): anything under `src/Trackr.Mobile*` is built and seen
-   on the emulator (`./scripts/app.sh ui` dumps the screen's text); anything the API serves is hit
+   on the emulator (`droidctl ui --labels` prints the screen's text); anything the API serves is hit
    on the running dev stack (`just server::up`). Write what you saw under `## Notes`.
 2. **The docs that are generated or tested move with the code** (CLAUDE.md §0): an endpoint change
    reruns `just docs::api`; a new `TRACKR_*` variable or `just` recipe is documented in `wiki/` in

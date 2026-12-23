@@ -12,7 +12,7 @@ Correct the wiki pages the 2026-10-26 survey found describing something the code
 
 ## Done when
 
-- [ ] `wiki/Building.md:39` names the APK `gg.matthewgreen.trackr-Signed.apk`
+- [x] `wiki/Building.md` names the APK `gg.matthewgreen.trackr-Signed.apk` (task 056)
 - [ ] `wiki/Accounts-and-2FA.md:155`: recovery codes regenerate from settings
       (`POST /api/account/2fa/recovery-codes`), not only by turning 2FA off and on
 - [ ] `wiki/Accounts-and-2FA.md:197`: a phone is signed out within the hour, not "about five minutes"
@@ -27,7 +27,7 @@ Correct the wiki pages the 2026-10-26 survey found describing something the code
 
 Filed from the survey of the otter, nautilus, nudge and dnd-near boards on 2026-10-26.
 
-- `wiki/Testing-the-Android-App.md:183`, `adb uninstall dev.trackr.app`, is right as it stands: it
+- `wiki/Testing-the-Android-App.md`, which uninstalls `dev.trackr.app`, is right as it stands: it
   removes the build from before the package was renamed.
 - The certificate advice is task 053, which needs the user's answer first.
 - The two security claims are the urgent ones: a reader currently believes their dumps and their

@@ -14,7 +14,7 @@ task agent reads, and a copy of them here would drift.
   the claim rests on: `just test` | `stack` | `emulator` | `phone` | `none - needs phone` (skill
   `task-board`, Finish a task).
 - A task that touched `src/Trackr.Mobile*` says `emulator` or higher, and its `## Notes` say what
-  the screen showed (`./scripts/app.sh ui`).
+  the screen showed (`droidctl ui --labels`).
 - The agent's quoted `just test` result. Never re-run it.
 
 ## Liveness
@@ -26,7 +26,7 @@ task agent reads, and a copy of them here would drift.
 ## Agents
 - Opus for every task agent: the setting the user settled in otter on 2026-09-09 and kept since.
   Do not tier by task type without new measurements.
-- One emulator, headless (`trackr-test`): `just emulator::up`. Never `emulator::show` or
+- One emulator, headless (the AVD `trackr-s22`): `droidctl up`. Never `droidctl up --window` or
   `just dev`, which open a window on the user's desktop.
 
 ## Handoff

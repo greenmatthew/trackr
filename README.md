@@ -37,8 +37,8 @@ is here for the same reason — a flag and the page documenting it change togeth
 ## Getting started
 
 Requires the .NET 10 SDK and Docker. The Android app also needs the `maui-android` workload,
-the Android SDK, **JDK 17**, and membership of the `kvm` group to run the emulator —
-`just doctor` checks all of it.
+the Android SDK and **JDK 17** to build, and `droidctl` to run. `just doctor` says what is missing,
+and [Development Environment](wiki/Development-Environment.md) how to get it.
 
 ```bash
 just dev        # dev stack + emulator + the app, built and launched
@@ -52,8 +52,8 @@ just clean-all  # also delete the dev database, images and build output
    registration closes permanently afterwards. Do it either at <http://localhost:8000> or
    from the app's own sign-in screen — *No account yet? Create one*. Skipping this step is
    the usual reason a first login fails.
-2. **In the emulator, enter the server address `http://10.0.2.2:8000`.** That is the
-   emulator's alias for your machine; `localhost` there means the emulator itself.
+2. **In the app, enter the server address `http://localhost:8000`.** `just dev` has tunnelled
+   that port from the emulator to your machine.
 3. **Sign in.**
 
 `just` on its own lists the top-level recipes and names the modules; `just mobile` lists one

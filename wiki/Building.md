@@ -23,7 +23,7 @@ unaffected either way.
 
 ```bash
 just mobile::build            # Debug APK
-just mobile::build release    # Release APK
+just mobile::build Release    # Release APK
 ```
 
 Or by hand, with the environment from
@@ -36,11 +36,11 @@ dotnet build src/Trackr.Mobile -c Debug -p:AndroidPackageFormat=apk
 The APK lands at:
 
 ```
-src/Trackr.Mobile/bin/Debug/net10.0-android/dev.trackr.app-Signed.apk
+src/Trackr.Mobile/bin/Debug/net10.0-android/gg.matthewgreen.trackr-Signed.apk
 ```
 
-signed with the local debug key. Fine for sideloading onto your own phone; not for
-distribution.
+signed with the local debug key, and holding both ABIs: x86_64 for the emulator, arm64 for a phone.
+Fine for sideloading onto your own phone; not for distribution.
 
 ### Why the APK is self-contained
 
@@ -53,8 +53,8 @@ No assemblies found in '/data/user/0/gg.matthewgreen.trackr/files/.__override__/
 ```
 
 which names Fast Deployment but reads like a corrupt build. Since every APK here is installed
-with `adb install` — onto an emulator, a phone, or handed to someone else — a self-contained
-APK is worth far more than the seconds Fast Deployment saves. Do not remove the property.
+as a file — onto an emulator, a phone, or handed to someone else — a self-contained APK is worth
+far more than the seconds Fast Deployment saves. Do not remove the property.
 
 ### Cleartext HTTP, and why Release differs
 

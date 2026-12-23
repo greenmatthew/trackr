@@ -18,9 +18,9 @@ Almost always one of three things:
 1. **The account does not exist.** Create it first — either in a browser, or from the app's
    own sign-in screen via *No account yet? Create one*. See
    [Accounts and 2FA](Accounts-and-2FA).
-2. **Wrong address.** In the emulator the dev stack is `http://10.0.2.2:8000`; `localhost`
-   there means the emulator itself. A real phone cannot use `10.0.2.2` at all and must point
-   at your deployed HTTPS server.
+2. **Wrong address.** The dev stack is `http://localhost:8000` on the emulator and on a phone,
+   once `just mobile::run` or `droidctl reverse` has tunnelled the port. `10.0.2.2` means this
+   machine on the emulator only. Anywhere else, use your deployed HTTPS server.
 3. **A certificate Android does not trust.** The app reports this specifically. If your
    reverse proxy uses a self-signed or private-CA certificate, install that CA on the phone.
 
@@ -151,50 +151,33 @@ starts causing timeouts, the answer is a faster model rather than more paralleli
 
 ## Development
 
-### The emulator will not start
+### The emulator will not start, or a phone does not show up
 
-Your user is not in the `kvm` group. The emulator boots a real VM and without hardware
-virtualization it is unusably slow, so it refuses rather than crawling:
+`droidctl doctor` names what this machine lacks, each with its fix. For a phone, run
+`droidctl phone setup` again: it says the one thing that is in the way. See
+[Testing the Android App](Testing-the-Android-App).
 
-```bash
-sudo usermod -aG kvm $USER    # then `wsl --shutdown` from Windows PowerShell
-```
+### The API tests stop at "You must install or update .NET"
 
-`just doctor` checks this along with the rest of the toolchain.
+They need the ASP.NET Core 10 runtime, which some systems package apart from the SDK. Install it.
+`DOTNET_ROLL_FORWARD=Major just test` runs them on a newer one meanwhile, which is not the version
+the server ships on.
 
-### Typing on the emulator does nothing
+### The build says maui-android must be installed, and it was
 
-The keyboard is not passed through: keystrokes go nowhere and only the on-screen keyboard
-works. The Pixel 6 device profile ships `hw.keyboard = no`, and it comes back every time the
-AVD is recreated.
-
-`scripts/emulator.sh` now fixes this at every start, so `just emulator::up` or `just
-emulator::show` is enough. To do it by hand, set `hw.keyboard = yes` in
-`~/.android/avd/<name>.avd/config.ini` and restart the emulator — it is read at launch.
-
-### A phone plugged into the PC does not show up
-
-WSL2 passes no USB through to the VM, so a tethered phone is invisible until it is forwarded
-in. See [Testing the Android App](Testing-the-Android-App#connecting--tethered).
-
-### A device never appears in `adb devices`
-
-Two `adb` binaries with different versions. Debian ships 34.x and the Android SDK has 37.x;
-adb refuses to work across a client/server mismatch, and whichever starts the server first
-kills the other. Put the SDK's first:
+`NETSDK1147`. A workload belongs to one SDK version band, and the system's .NET SDK has moved to
+another since. `just doctor` lists the workloads the current SDK has; install it again:
 
 ```bash
-export PATH=$ANDROID_HOME/platform-tools:$PATH
+sudo dotnet workload install maui-android
 ```
-
-The symptom looks nothing like a `PATH` problem, which is why it is worth knowing.
 
 ### The app installs and then crashes immediately
 
 If the log says `No assemblies found in .../.__override__/x86_64`, the APK was built without
 `EmbedAssembliesIntoApk`. Debug builds default to Fast Deployment, which leaves the managed
-assemblies outside the APK for `dotnet run` to push separately — so an `adb install` of that
-APK always aborts on launch. Trackr sets the property; if you removed it, put it back.
+assemblies outside the APK for `dotnet run` to push separately — so an install of that APK
+always aborts on launch. Trackr sets the property; if you removed it, put it back.
 
 ### A build fails with a confusing JDK error
 

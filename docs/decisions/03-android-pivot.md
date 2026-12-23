@@ -190,6 +190,9 @@ account surface the new shape calls for. The pivot would only get more expensive
 
 ## Since superseded
 
+- **The emulator inside WSL, `platform-tools` ahead of Debian's `adb`, and the device scripts
+  behind `just mobile`** are gone with WSL itself: every device is `droidctl`'s
+  ([19-droidctl.md](19-droidctl.md)). The `google_apis` image and the reasons for it stand.
 - **"Navigation is provisional" was resolved by milestone 5**
   ([06-mobile-ux.md](06-mobile-ux.md)). `INavigationService` kept its named methods and lost
   `GoToHomeAsync`: reaching the signed-in shell stopped being navigation at all and became a swap

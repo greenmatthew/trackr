@@ -30,7 +30,7 @@
          app's permanent identity on a device: Android treats a change here as a different
          app entirely (no in-place upgrade, and SecureStorage and Preferences start empty),
          and password managers key their autofill match on it. Changing it is a migration,
-         not a rename. Every install recipe derives the APK filename from this. -->
+         not a rename. `.droidctl.toml` and just/mobile.just name it too. -->
     <ApplicationId>gg.matthewgreen.trackr</ApplicationId>
     <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>

@@ -245,9 +245,9 @@ Which tier a claim rests on, per CLAUDE.md §11:
 - **View-model tests** (`just mobile::test`, no device) cover the route constants, the pick →
   resize → upload decisions, the marker arithmetic, the real SQL against `:memory:`, and the
   offline-restore rules.
-- **The emulator** (`just mobile::run`, then `just mobile::ui` for a text dump of the screen) is
+- **The emulator** (`just mobile::run`, then `droidctl ui --labels` for the screen's text) is
   the only way to check the shell swap, the tab bar, the system photo picker and the launch flicker.
-  `just mobile::ui` beats a screenshot for asserting on a label.
+  The text beats a screenshot for asserting on a label.
 - **Nothing here can be proved by `just mobile::build` alone.** The build says the APK links; it
   says nothing about whether SQLite's native library loads, which is a separate fact and was
-  checked by reading `files/trackr.db` off the device with `adb shell run-as`.
+  checked by reading `files/trackr.db` off the device with `run-as`.

@@ -4,11 +4,32 @@
 
 | For | You need |
 | --- | --- |
-| Backend and web app | .NET 10 SDK, Docker |
-| Android app | ...plus the `maui-android` workload, the Android SDK, and **JDK 17** |
-| Running the emulator | ...plus membership of the `kvm` group |
+| Backend and web app | .NET 10 SDK, the ASP.NET Core 10 runtime, Docker |
+| Building the Android app | ...plus the `maui-android` workload, the Android SDK, and **JDK 17** |
+| Running it | ...plus `droidctl`, and `/dev/kvm` readable and writable for the emulator |
 
-`just doctor` checks all of it and says what is missing.
+`just doctor` checks the Android side and says what is missing.
+
+### droidctl
+
+The author's own command line for Android emulators and phones, and what every command here about a
+device goes through. It installs the Android SDK, and its emulator is described by `.droidctl.toml`:
+
+```bash
+droidctl setup      # the SDK, the emulator and its system image; it shows the licences first
+droidctl doctor     # what this machine still lacks, each with its fix
+```
+
+Without it, `just server::up`, the tests and [building the APK by hand](Building) all still work.
+
+### The maui-android workload
+
+```bash
+sudo dotnet workload install maui-android
+```
+
+A workload belongs to one SDK version band. When the system's .NET SDK moves to another, builds
+stop at `NETSDK1147` until it is installed again — see [Troubleshooting](Troubleshooting).
 
 ### JDK 17 specifically
 
@@ -16,33 +37,14 @@
 version — a machine with only JDK 21 or 25 will produce something baffling. Install 17
 alongside whatever else you have; nothing needs to be uninstalled.
 
-### The kvm group
-
-The emulator boots a real x86-64 VM. Without hardware virtualization QEMU interprets every
-guest instruction in software and the emulator is unusable, so it refuses instead.
-
-```bash
-sudo usermod -aG kvm $USER     # then restart WSL: `wsl --shutdown` from PowerShell
-```
-
-Building and signing an APK needs none of this — only *running* one does.
-
 ### Environment variables
 
-The Android toolchain is not on the ambient `PATH`:
+The Android toolchain is not on the ambient `PATH`. The `just` recipes find it themselves; to run
+its tools by hand:
 
 ```bash
-export JAVA_HOME=$HOME/.jdks/microsoft-17
-export ANDROID_HOME=$HOME/Android/Sdk
-export PATH=$ANDROID_HOME/platform-tools:$JAVA_HOME/bin:$PATH
+eval "$(droidctl env)"     # ANDROID_HOME, JAVA_HOME and PATH
 ```
-
-**`platform-tools` must come before `/usr/bin`.** Debian ships its own `adb` (34.x) while the
-SDK has 37.x, and adb refuses to work across a client/server version mismatch — whichever
-starts the server first wins and kills the other. The symptom is a device that never appears,
-which looks nothing like a `PATH` problem.
-
-The `just` recipes set this themselves, so this only matters when running tools by hand.
 
 ## Task runner
 
@@ -54,8 +56,8 @@ just stop       # stop both, keeping data, images and build output
 just clean-all  # also delete the dev database, this project's images and ~1.4GB of bin/obj
 ```
 
-`just dev` is safe to re-run — `docker compose up -d` is a no-op on a healthy stack and the
-emulator script exits early if one is already running.
+`just dev` is safe to re-run — `docker compose up -d` is a no-op on a healthy stack and
+`droidctl up` starts nothing when the emulator is already running.
 
 Everything else lives in modules. Bare `just` lists the top level and names them; `just
 mobile` lists that one.
@@ -65,8 +67,8 @@ just server::watch          # hot-reload loop on http://localhost:5277
 ./scripts/server.sh logs backend
 just server::reset          # drop the dev database only
 ./scripts/server.sh migration add AddFoodItems
-just mobile::run            # build, install and launch, finding a device first
-just emulator::up
+droidctl up                 # the emulator, headless
+just mobile::run            # build the app, install and launch it there
 just docs::publish          # push wiki/ to the wiki repository
 just test                   # every suite
 ```
@@ -78,14 +80,12 @@ subcommand of a script in `scripts/`:
 
 | Script | Covers |
 | --- | --- |
-| `scripts/app.sh` | The app — build, install, launch, stop, reset, uninstall, logs, screenshots, the UI dump |
-| `scripts/device.sh` | adb and devices — pairing, connecting, USB forwarding, the port tunnel, `doctor`, and `ensure`, which is what makes `just mobile::run` work with nothing plugged in |
-| `scripts/emulator.sh` | AVD lifecycle — start, stop, status, wipe, create, delete |
 | `scripts/server.sh` | The dev stack — up, down, reset, logs, ps, health, images, and EF migrations |
-| `scripts/lib.sh` | Sourced by the others: toolchain paths, and the check that the adb *server* belongs to the SDK's adb rather than Debian's |
+| `scripts/board.py` | The task board |
 
-Run any of them with no arguments for its own help. `just help` lists every recipe and names
-the scripts.
+Run either with no arguments for its own help. `just help` lists every recipe and names the
+scripts. The emulator, a phone and the installed app are `droidctl`'s: see
+[Testing the Android App](Testing-the-Android-App).
 
 The split is deliberate: `just` is for naming commands, and a shebang recipe is written to a
 temporary file before it runs — so `$1` inside one is not what the caller passed to `just`,

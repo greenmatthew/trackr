@@ -13,8 +13,7 @@ the confirmation card's editable figures.
 
 ## Done when
 
-- [ ] the emulator shows the soft keyboard (`adb shell settings put secure
-      show_ime_with_hard_keyboard 1`)
+- [x] the emulator shows the soft keyboard (it does, since task 056)
 - [ ] checked with the keyboard up: the chat's text box, the confirmation card, Goals, Body metrics,
       sign-in and registration; fixed where anything is covered
 - [ ] `just test` is green
@@ -31,5 +30,7 @@ Sources: otter 345, 346 and `~/programs/otter/docs/api-notes.md:656-657`.
   soft-input mode, so the activity pans — MAUI's default. Otter read the MAUI 10.0.100 source: under
   pan, `SafeAreaExtensions` returns `Consumed` with no padding, so `SoftInput` does nothing; and
   `adjustResize` does nothing under API 35+ edge-to-edge.
-- **Never seen** because `scripts/emulator.sh:38` sets `hw.keyboard = yes`, which hides the soft
-  keyboard, and there has been no phone run (026).
+- **Never seen** until task 056: the emulator it replaced hid the soft keyboard, and there has been
+  no phone run (026). `droidctl`'s shows it on every focused field, and `droidctl key ESCAPE` closes
+  it. First looks there: the server address and its button stay clear of it, and the chat's text box
+  rises to sit on it, with the bottom edge of the `+` and *Send* buttons just under its top.
