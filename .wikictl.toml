@@ -3,8 +3,9 @@
 # only what this repository needs; `wikictl schema` lists every key, and `wikictl doctor` checks what
 # they say.
 
-# The host `wikictl publish` sends the wiki to, which is all that CI runs. `wikictl check` builds the
-# pages for both hosts below, so a link that only one of them would break fails before it is published.
+# The host `wikictl publish` sends the wiki to when no other is named, which is all that CI runs.
+# `wikictl check` builds the pages for both hosts below, so a link that only one of them would break
+# fails before it is published.
 default_remote = "gitea"
 
 [wiki]
@@ -26,16 +27,22 @@ branch = "master"
 # until an edit made in the wiki's web UI is carried into wiki/ and the wiki's newest commit named here.
 adopt = "8148abc458422fd3376ee947677ada172ea4c6f5"
 
-# Checked, not published: its wiki stays as it was until this is done.
-#   1. A GitHub token that may write greenmatthew/trackr's contents, as a secret of the Gitea
-#      repository. Gitea refuses a name that starts with GITHUB_ or GITEA_: WIKI_TOKEN_FOR_GITHUB.
+# GitHub's wiki is published by hand, from the user's PC, until CI holds a token for it (task 059):
+#   wikictl publish --remote github --format human
+# It publishes the last commit, and links to it: run it on master once that is pushed, with a token in
+# GITHUB_WIKI_TOKEN that may write the repository's contents. `--dry-run` shows what it would change,
+# and needs none. What is left for CI:
+#   1. Such a token, as a secret of the Gitea repository. Gitea refuses a name that starts with GITHUB_
+#      or GITEA_: WIKI_TOKEN_FOR_GITHUB.
 #   2. In .gitea/workflows/wikictl.yml, the Publish step: GITHUB_WIKI_TOKEN beside GITEA_WIKI_TOKEN,
-#      from that secret, and `wikictl publish --all --format human`.
-#   3. Here: `publish = false` out, and `adopt = "<sha>"` in, the newest commit of that wiki:
-#        git ls-remote https://github.com/greenmatthew/trackr.wiki.git HEAD
+#      from that secret, and `wikictl publish --all --format human`. Not before the secret is there:
+#      with either token unset, `--all` publishes to neither.
 [remotes.github]
 kind = "github"
 url = "https://github.com"
 repo = "greenmatthew/trackr"
 branch = "master"
-publish = false
+# As above: that wiki's newest commit when wikictl took it over (task 059), read on 2026-12-23 with
+#   git ls-remote https://github.com/greenmatthew/trackr.wiki.git HEAD
+# It and the 6 before it were made by hand.
+adopt = "4223cd49214d34932de5a4465ecaee9710682497"

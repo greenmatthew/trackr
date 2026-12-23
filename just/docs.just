@@ -4,9 +4,9 @@
 # a change to the page documenting it land in one commit. The `<repo>.wiki.git` repositories
 # are publishing targets, not sources of truth.
 #
-# No recipe publishes them. CI does, with `wikictl`, on every push to master
-# (.gitea/workflows/wikictl.yml, .wikictl.toml, docs/decisions/20-wikictl.md). By hand, after an
-# edit to a page:
+# No recipe publishes them. CI does, with `wikictl`, to Gitea on every push to master
+# (.gitea/workflows/wikictl.yml, .wikictl.toml, docs/decisions/20-wikictl.md); to GitHub it is one
+# command by hand, in .wikictl.toml, until CI has a token. By hand, after an edit to a page:
 #
 #   wikictl fix --format human                  links and format, and what is left to put right
 #   wikictl publish --dry-run --format human    what the next publish would change, writing nothing

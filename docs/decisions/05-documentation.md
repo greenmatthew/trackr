@@ -31,9 +31,9 @@ security misunderstanding for a constraint.
 
 ## The wiki is published from this repository, not cloned into it
 
-*How it is published is superseded by [20-wikictl.md](20-wikictl.md): CI publishes, with `wikictl`, and
-an edit in the web UI stops the next publish instead of being overwritten. That the pages live here
-stands.*
+*How it is published is superseded by [20-wikictl.md](20-wikictl.md): `wikictl` publishes, from CI to
+Gitea and by hand to GitHub, and an edit in either web UI stops the next publish to that wiki instead
+of being overwritten. That the pages live here stands.*
 
 `wiki/` holds ordinary tracked files, and `just docs::publish` copies them to
 `<repo>.wiki.git` on each host. The wiki repositories are a **publishing target, not a source
@@ -45,6 +45,8 @@ documenting it land in **one commit**, reviewed together and impossible to half-
 Two consequences worth holding on to:
 
 - Editing a page in the GitHub or Gitea wiki UI is pointless — the next publish overwrites it.
+  *(No longer: since [20-wikictl.md](20-wikictl.md) it stops there, and the edit is kept until somebody
+  decides.)*
 - A wiki repository does not exist until its wiki has one page. If `just docs::publish` cannot
   clone, the fix is to create the first page through the web UI once per host, not to work
   around it in the recipe.

@@ -63,7 +63,8 @@ under `tasks/in-progress/`, so list its `backlog/` and `done/` paths instead.
    - `Co-Authored-By: <the model doing the work> <noreply@anthropic.com>`
    - `Claude-Session: <URL>` — both values are in the session's attribution note; never guess them.
 5. **Never `git push`**: the user does that, or the manager. **Never `wikictl publish` without
-   `--dry-run`, nor `--adopt`**: CI publishes the wiki, from the pushed commit.
+   `--dry-run`, nor `--adopt`**: CI publishes the wiki to Gitea, from the pushed commit, and the user
+   publishes it to GitHub by hand.
 6. If only the user's phone or server can confirm the change works, it does not sit in `done/`
    waiting to be forgotten: `just board move <id> needs-user` with a `## Waiting on you`, in a
    `[board]` commit.

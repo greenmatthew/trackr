@@ -14,7 +14,7 @@ Three homes, split by **when something is read** rather than by who reads it.
 | --- | --- | --- |
 | **`CLAUDE.md`** (this file) | Decisions and constraints. What we are building, what is locked in, what not to do. | Every session, unprompted. |
 | **`docs/`** | Claude-facing working material. `decisions/` holds the decision records — the *why* behind past choices. | Before changing anything a record covers. |
-| **`wiki/`** | Reference and how-to, for the self-hoster and for Claude alike: installation, configuration, troubleshooting, dev environment, testing. Tracked here, published to the Gitea wiki by CI. | On demand, when the question actually arises. |
+| **`wiki/`** | Reference and how-to, for the self-hoster and for Claude alike: installation, configuration, troubleshooting, dev environment, testing. Tracked here, published to the Gitea wiki by CI and to GitHub's by hand. | On demand, when the question actually arises. |
 
 **The test for this file:** *would Claude make a worse decision without this in context?* If
 yes, it belongs here. If it merely answers a question — "which port", "what are the nutrient
@@ -28,11 +28,11 @@ the code is a mild annoyance for a how-to and a security misunderstanding for a 
 
 **The wiki is published from here, not cloned into here**, so a change to a flag and a change to
 the page documenting it land in **one commit**. CI publishes it to the Gitea wiki with `wikictl`,
-the user's own command line (user-level skill `wikictl`), on what `.wikictl.toml` says; the GitHub
-wiki is an older copy until CI has a token for it. **Edit the files, never the wiki's web UI**: such
-an edit is not overwritten, but it stops the next publish until it is carried into `wiki/`. After an
-edit, `wikictl fix --format human`, then read its diff. Never run `wikictl publish` without
-`--dry-run`, nor `--adopt`. [20-wikictl.md](docs/decisions/20-wikictl.md).
+the user's own command line (user-level skill `wikictl`), on what `.wikictl.toml` says; the user
+publishes it to the GitHub wiki by hand until CI has a token for that. **Edit the files, never either
+wiki's web UI**: such an edit is not overwritten, but it stops the next publish to that wiki until it
+is carried into `wiki/`. After an edit, `wikictl fix --format human`, then read its diff. Never run
+`wikictl publish` without `--dry-run`, nor `--adopt`. [20-wikictl.md](docs/decisions/20-wikictl.md).
 
 **Documentation is kept honest by tests, not by discipline.** `API-Reference.md` is generated
 (`just docs::api`) — never hand-edit it. `tests/Trackr.Docs.Tests` fails when a `TRACKR_*`
@@ -281,9 +281,9 @@ task board (§9), one per task that settles something worth recording.
 - [19-droidctl.md](docs/decisions/19-droidctl.md) — `droidctl` for every device: why no recipe wraps
   it, why the emulator is the default target and the phone is only ever named, one server address
   for both, and why the .NET SDK is not pinned.
-- [20-wikictl.md](docs/decisions/20-wikictl.md) — `wikictl` for the wiki: why CI publishes it and no
-  one else, what became of an edit in the web UI, why the GitHub wiki is checked and not published,
-  and what the docs tests keep.
+- [20-wikictl.md](docs/decisions/20-wikictl.md) — `wikictl` for the wiki: why CI publishes it,
+  what became of an edit in the web UI, why the GitHub wiki is still published by hand, and what the
+  docs tests keep.
 
 ---
 

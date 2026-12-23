@@ -8,18 +8,23 @@ with the code stands.
 
 ## Decided
 
-- **CI publishes, never a person or an agent.** `.gitea/workflows/wikictl.yml`, which `wikictl init`
-  wrote, checks the pushed commit's pages on every push to `master` and, once that has passed, publishes
-  them to the Gitea wiki. A push of the board or `.claude/` alone starts no run. The old recipe
-  published the working tree, so a page not yet committed could go live.
-- **An edit made in the wiki's web UI is no longer overwritten.** The next publish stops at it, exit
-  status 4, until it is carried into `wiki/` and `adopt` in `.wikictl.toml` names the wiki's newest
-  commit. No agent runs `wikictl publish` without `--dry-run`, nor `--adopt`.
+- **CI publishes, never a person or an agent**, but for the GitHub wiki (below).
+  `.gitea/workflows/wikictl.yml`, which `wikictl init` wrote, checks the pushed commit's pages on every
+  push to `master` and, once that has passed, publishes them to the Gitea wiki. A push of the board or
+  `.claude/` alone starts no run. The old recipe published the working tree, so a page not yet
+  committed could go live.
+- **An edit made in either wiki's web UI is no longer overwritten.** The next publish to that wiki
+  stops at it, exit status 4, until it is carried into `wiki/` and that remote's `adopt` in
+  `.wikictl.toml` names the wiki's newest commit. No agent runs `wikictl publish` without `--dry-run`,
+  nor `--adopt`.
 - **The targets are listed, in `.wikictl.toml`.** 05 took them from the `all` remote, so that no second
   list had to be kept in step. CI's checkout has no such remote, and each wiki needs settings of its own.
-- **GitHub is checked and not published.** Every page is built for both hosts, but CI holds a token for
-  Gitea alone. The GitHub wiki stays as the last publish by hand left it until the user makes one;
-  `.wikictl.toml` has the steps.
+- **The GitHub wiki is published by hand, until CI has a token for it.** Amended by task 059, the same
+  day: it was at first only checked, and left at milestone 6's pages. The GitHub repository is public,
+  and so is its wiki, and the user wants it published again. CI holds a token for Gitea alone, and
+  `wikictl publish --all` with either token unset publishes to neither, so the workflow stays as it is
+  until there is one; `.wikictl.toml` has the command and the steps. The accepted cost: the GitHub wiki
+  is behind from a push that changes `wiki/` until the user runs that command.
 - **A page links another by its file**, `[Configuration](Configuration.md)`: that works while reading
   the repository, where a bare page name did not, and wikictl makes each host's own link of it.
 - **No recipe wraps `wikictl`**, as none wraps `droidctl` ([19](19-droidctl.md)). `docs::publish`,

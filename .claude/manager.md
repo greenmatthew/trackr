@@ -37,9 +37,11 @@ worker's (skill `task-board`, End of a run). Both are gitignored.
 - On. `git push all <sha>:master`: remote `all` is Gitea plus the GitHub mirror. One commit per
   push, oldest first.
 - One workflow runs, `.gitea/workflows/wikictl.yml`, on every push but one of the board or `.claude/`
-  alone: it checks the wiki and publishes it (record 20). It is not the gate (task 042 is), so a push
-  is otherwise a backup. A red run leaves the wiki as it was, and its log says why; exit status 4 is
-  an edit made in the wiki's web UI, which nothing has overwritten: the user says what becomes of it.
+  alone: it checks the wiki and publishes it to Gitea (record 20). It is not the gate (task 042 is), so
+  a push is otherwise a backup. A red run leaves the wiki as it was, and its log says why; exit status 4
+  is an edit made in the wiki's web UI, which nothing has overwritten: the user says what becomes of it.
+- The GitHub wiki is not CI's yet: a push that changed `wiki/` leaves it behind until the user publishes
+  it by hand, with the command in `.wikictl.toml`. Say so at the end of the run.
 - Task agents still never push, and no agent runs `wikictl publish` without `--dry-run`, nor
   `--adopt` (skill `task-board`, Finish a task, step 5).
 - Allowed by `.claude/settings.local.json` (`git push *`).

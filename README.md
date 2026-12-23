@@ -25,7 +25,7 @@ src/Trackr.Shared/         DTOs referenced by all of the above
 tests/                     API integration, view-model and documentation-drift tests
 docker/                    Compose stacks and .env.example
 just/                      Task-runner recipes
-wiki/                      The project wiki — edited here, published from here by CI
+wiki/                      The project wiki — edited here, published from here
 docs/decisions/            Why each milestone was built the way it was
 tasks/                     The task board: one file per task, the directory is the status
 ```
@@ -72,9 +72,9 @@ of them.
 | [Building](wiki/Building.md) | Backend, web app and the Android APK |
 | [Testing the Android App](wiki/Testing-the-Android-App.md) | Emulator and physical device |
 
-CI publishes these pages to the project's wiki on Gitea; the one on GitHub is an older copy. Edit
-them here — a change made in the wiki's web UI stops the next publish until it is carried into
-`wiki/`.
+CI publishes these pages to the project's wiki on Gitea, and the author to the one on GitHub, by
+hand. Edit them here — a change made in either wiki's web UI stops the next publish to it until it is
+carried into `wiki/`.
 
 [CLAUDE.md](CLAUDE.md) is the project brief: what is being built, what is locked in, and why.
 [docs/decisions/](docs/decisions/) records the reasoning behind each milestone.
