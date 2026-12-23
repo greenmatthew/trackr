@@ -3,7 +3,7 @@ id: 55
 title: Open Trackr to the public internet
 milestone: M15
 record: -
-depends_on: [27, 28, 30, 37]
+depends_on: [27, 28, 30, 37, 60]
 ---
 
 ## Goal
@@ -31,6 +31,7 @@ Proposed gate, not settled — edit `depends_on` freely:
 - **028** an emptied server is anyone's to claim.
 - **030** today one script can lock the whole household out of signing in.
 - **037** a public page with no frame or content policy.
+- **060** a known way to keep the server busy without an account (added 2026-12-23).
 
 Strongly advised before, not gating: 029 (dumps hold secrets in clear), 038 (no backups), 031 (no way
 to sign out a lost phone), 043 (settle the signing key before anyone installs a build).
