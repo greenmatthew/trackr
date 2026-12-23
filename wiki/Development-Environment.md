@@ -20,7 +20,7 @@ droidctl setup      # the SDK, the emulator and its system image; it shows the l
 droidctl doctor     # what this machine still lacks, each with its fix
 ```
 
-Without it, `just server::up`, the tests and [building the APK by hand](Building) all still work.
+Without it, `just server::up`, the tests and [building the APK by hand](Building.md) all still work.
 
 ### The maui-android workload
 
@@ -29,7 +29,7 @@ sudo dotnet workload install maui-android
 ```
 
 A workload belongs to one SDK version band. When the system's .NET SDK moves to another, builds
-stop at `NETSDK1147` until it is installed again — see [Troubleshooting](Troubleshooting).
+stop at `NETSDK1147` until it is installed again — see [Troubleshooting](Troubleshooting.md).
 
 ### JDK 17 specifically
 
@@ -69,7 +69,7 @@ just server::reset          # drop the dev database only
 ./scripts/server.sh migration add AddFoodItems
 droidctl up                 # the emulator, headless
 just mobile::run            # build the app, install and launch it there
-just docs::publish          # push wiki/ to the wiki repository
+wikictl fix --format human  # after an edit to wiki/, which CI publishes on a push
 just test                   # every suite
 ```
 
@@ -82,10 +82,11 @@ subcommand of a script in `scripts/`:
 | --- | --- |
 | `scripts/server.sh` | The dev stack — up, down, reset, logs, ps, health, images, and EF migrations |
 | `scripts/board.py` | The task board |
+| `scripts/wiki.sh` | The wiki's check, with the author's own `wikictl` — skipped where that is not installed |
 
-Run either with no arguments for its own help. `just help` lists every recipe and names the
+Run any of them with no arguments for its own help. `just help` lists every recipe and names the
 scripts. The emulator, a phone and the installed app are `droidctl`'s: see
-[Testing the Android App](Testing-the-Android-App).
+[Testing the Android App](Testing-the-Android-App.md).
 
 The split is deliberate: `just` is for naming commands, and a shebang recipe is written to a
 temporary file before it runs — so `$1` inside one is not what the caller passed to `just`,

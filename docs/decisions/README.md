@@ -38,6 +38,7 @@ self-hoster can read it too. See CLAUDE.md §0.
 | 13 — The rest of the profile | [17-profile.md](17-profile.md) | 017 |
 | 14 (part) — Logging with no connection | [18-offline.md](18-offline.md) | 018 |
 | Android through droidctl | [19-droidctl.md](19-droidctl.md) | 056 |
+| The wiki through wikictl | [20-wikictl.md](20-wikictl.md) | 058 |
 
 From record 19 on, the Task column names the task that wrote the record, which no longer shares
 its number.

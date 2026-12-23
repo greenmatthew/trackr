@@ -9,7 +9,9 @@ namespace Trackr.Api.Tests.Docs;
 /// </summary>
 /// <remarks>
 /// Deliberately plain markdown with no HTML: the same file is published to both a GitHub and
-/// a Gitea wiki, and the intersection of what those two render reliably is small.
+/// a Gitea wiki, and the intersection of what those two render reliably is small. A link names a
+/// page by its file, <c>Accounts-and-2FA.md</c>, as in every page: wikictl makes each host's own of
+/// it, and leaves the rest of this page as it is (<c>generated</c> in .wikictl.toml).
 /// <para>
 /// Endpoints are grouped by the second path segment (<c>/api/auth/...</c> becomes "auth")
 /// rather than by OpenAPI tag, because the endpoints carry no explicit tags and the default
@@ -36,7 +38,7 @@ internal static class OpenApiMarkdown
         markdown.AppendLine(
             "Two authentication schemes reach these endpoints: the website sends an HttpOnly " +
             "session cookie, and the Android app sends a bearer token. See " +
-            "[Accounts and 2FA](Accounts-and-2FA).");
+            "[Accounts and 2FA](Accounts-and-2FA.md).");
         markdown.AppendLine();
         markdown.AppendLine(
             "> **Response bodies are not listed.** The handlers return `IResult` and declare no " +

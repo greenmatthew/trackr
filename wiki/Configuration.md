@@ -65,7 +65,7 @@ keeps tripping.
 | `TRACKR_SENSITIVE_RATE_LIMIT` | `5` | Per 15 minutes, across register, password reset and change, 2FA changes and invite creation. |
 
 Rate limiting is the second line of defence. Per-account lockout — see
-[Accounts and 2FA](Accounts-and-2FA) — is the first, and is not configurable by environment
+[Accounts and 2FA](Accounts-and-2FA.md) — is the first, and is not configurable by environment
 variable.
 
 | Variable | Default | Notes |
@@ -143,7 +143,7 @@ If you do have a graphics card, `gemma4:31b` is dense and answers better. On a p
 several times slower for a modest gain.
 
 If 18 GB of RAM is too much, `gemma4:12b` is the fallback and it is a good one — see
-[Ollama Setup](Ollama-Setup) for what it actually scored against real label photographs.
+[Ollama Setup](Ollama-Setup.md) for what it actually scored against real label photographs.
 
 ### The three settings that are really one setting
 
@@ -159,4 +159,4 @@ job, so raising the context is usually the better trade.
 
 `TRACKR_OLLAMA_TIMEOUT_SECONDS` has a constraint of its own: it must stay **under** the read timeout
 of your own reverse proxy. nginx defaults to 60 seconds, which will cut an analysis off long before
-this fires — see [Troubleshooting](Troubleshooting).
+this fires — see [Troubleshooting](Troubleshooting.md).

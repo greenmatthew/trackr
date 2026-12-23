@@ -170,7 +170,7 @@ Wrong *recovery* codes deliberately do not count — they are high-entropy enoug
 is not a realistic attack, and counting them would give an attacker an easy way to lock you
 out.
 
-Rate limits sit in front of all of it — see [Configuration](Configuration).
+Rate limits sit in front of all of it — see [Configuration](Configuration.md).
 
 ## Forgotten passwords
 
@@ -180,7 +180,7 @@ By default the reset link is written to the backend log rather than emailed:
 docker compose logs backend | grep -A3 "was not sent"
 ```
 
-Configure SMTP to send real mail instead — see [Configuration](Configuration).
+Configure SMTP to send real mail instead — see [Configuration](Configuration.md).
 
 Two deliberate behaviours worth knowing:
 

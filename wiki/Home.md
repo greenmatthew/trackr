@@ -18,28 +18,28 @@ The only thing that ever leaves the machine is a barcode number, looked up again
 
 | Page | What it covers |
 | --- | --- |
-| [Self-Hosting](Self-Hosting) | Deploying the stack with Docker Compose or Portainer, behind your reverse proxy |
-| [Configuration](Configuration) | Every environment variable |
-| [Accounts and 2FA](Accounts-and-2FA) | The first account, invites, authenticator apps, recovery codes |
-| [Backup and Restore](Backup-and-Restore) | What to back up, and what breaks if you miss part of it |
-| [Troubleshooting](Troubleshooting) | Symptoms and their usual causes |
+| [Self-Hosting](Self-Hosting.md) | Deploying the stack with Docker Compose or Portainer, behind your reverse proxy |
+| [Configuration](Configuration.md) | Every environment variable |
+| [Accounts and 2FA](Accounts-and-2FA.md) | The first account, invites, authenticator apps, recovery codes |
+| [Backup and Restore](Backup-and-Restore.md) | What to back up, and what breaks if you miss part of it |
+| [Troubleshooting](Troubleshooting.md) | Symptoms and their usual causes |
 
 ## Working on Trackr
 
 | Page | What it covers |
 | --- | --- |
-| [Development Environment](Development-Environment) | Toolchain, the `just` recipes, the dev stack |
-| [Building](Building) | Backend, web app, and the Android APK |
-| [Testing the Android App](Testing-the-Android-App) | Emulator and physical device |
-| [API Reference](API-Reference) | Every route, generated from the API itself |
-| [Nutrient Reference](Nutrient-Reference) | The tracked nutrient set, keys and units |
-| [Ollama Setup](Ollama-Setup) | Choosing the vision model, and keeping it out of RAM when idle |
+| [Development Environment](Development-Environment.md) | Toolchain, the `just` recipes, the dev stack |
+| [Building](Building.md) | Backend, web app, and the Android APK |
+| [Testing the Android App](Testing-the-Android-App.md) | Emulator and physical device |
+| [API Reference](API-Reference.md) | Every route, generated from the API itself |
+| [Nutrient Reference](Nutrient-Reference.md) | The tracked nutrient set, keys and units |
+| [Ollama Setup](Ollama-Setup.md) | Choosing the vision model, and keeping it out of RAM when idle |
 
 ---
 
-*This wiki is generated from `wiki/` in the [main repository](https://github.com/greenmatthew/trackr).
-Edits made here in the web UI are overwritten on the next publish — change the files in the
-repository instead.*
+*These pages are `wiki/` in the [main repository](https://github.com/greenmatthew/trackr), and are
+published from it. Change the files there: an edit made here in the web UI stops the next publish
+until it is carried into the repository.*
 
 *Trackr is free software: copyright © 2026 Matthew Green, licensed under
 [AGPL-3.0-or-later](https://github.com/greenmatthew/trackr/blob/master/LICENSE). Run, modify

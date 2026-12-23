@@ -17,7 +17,7 @@ This is the entire reason `Trackr.Mobile.Core` is a separate project from `Track
 
 ## 2. The emulator
 
-`droidctl` runs it — see [Development Environment](Development-Environment). `.droidctl.toml` at the
+`droidctl` runs it — see [Development Environment](Development-Environment.md). `.droidctl.toml` at the
 repository root says which emulator, which app and which port, so no command here needs to:
 
 ```bash
@@ -52,7 +52,7 @@ confirm a specific label's *text* instead of leaving pixels to be read back.
 
 On the emulator and on a phone alike, the server address to type in the app is:
 
-```
+```text
 http://localhost:8000
 ```
 
@@ -60,7 +60,7 @@ http://localhost:8000
 over adb. The tunnel goes with a reboot or a dropped connection, and `droidctl reverse` sets it up
 again. The emulator also reaches the stack without it, at `http://10.0.2.2:8000`, its fixed alias
 for the host's loopback; a phone does not. Plain HTTP works only because Debug builds ship a narrow
-cleartext exception for exactly these addresses — see [Building](Building).
+cleartext exception for exactly these addresses — see [Building](Building.md).
 
 ### A full manual pass
 

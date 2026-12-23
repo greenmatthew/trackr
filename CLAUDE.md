@@ -14,7 +14,7 @@ Three homes, split by **when something is read** rather than by who reads it.
 | --- | --- | --- |
 | **`CLAUDE.md`** (this file) | Decisions and constraints. What we are building, what is locked in, what not to do. | Every session, unprompted. |
 | **`docs/`** | Claude-facing working material. `decisions/` holds the decision records — the *why* behind past choices. | Before changing anything a record covers. |
-| **`wiki/`** | Reference and how-to, for the self-hoster and for Claude alike: installation, configuration, troubleshooting, dev environment, testing. Tracked here, published to the GitHub/Gitea wiki. | On demand, when the question actually arises. |
+| **`wiki/`** | Reference and how-to, for the self-hoster and for Claude alike: installation, configuration, troubleshooting, dev environment, testing. Tracked here, published to the Gitea wiki by CI. | On demand, when the question actually arises. |
 
 **The test for this file:** *would Claude make a worse decision without this in context?* If
 yes, it belongs here. If it merely answers a question — "which port", "what are the nutrient
@@ -26,16 +26,19 @@ Anything whose staleness would be *dangerous* — the cleartext-HTTP rule, the a
 the security posture in §8 — stays in `CLAUDE.md`. A wiki page that drifts out of step with
 the code is a mild annoyance for a how-to and a security misunderstanding for a constraint.
 
-**The wiki is published from here, not cloned into here** (`just docs::publish`), so a change
-to a flag and a change to the page documenting it land in **one commit**. Consequence worth
-stating out loud: editing a page in the GitHub or Gitea wiki UI is pointless, because the next
-publish overwrites it — say so if asked to.
+**The wiki is published from here, not cloned into here**, so a change to a flag and a change to
+the page documenting it land in **one commit**. CI publishes it to the Gitea wiki with `wikictl`,
+the user's own command line (user-level skill `wikictl`), on what `.wikictl.toml` says; the GitHub
+wiki is an older copy until CI has a token for it. **Edit the files, never the wiki's web UI**: such
+an edit is not overwritten, but it stops the next publish until it is carried into `wiki/`. After an
+edit, `wikictl fix --format human`, then read its diff. Never run `wikictl publish` without
+`--dry-run`, nor `--adopt`. [20-wikictl.md](docs/decisions/20-wikictl.md).
 
 **Documentation is kept honest by tests, not by discipline.** `API-Reference.md` is generated
 (`just docs::api`) — never hand-edit it. `tests/Trackr.Docs.Tests` fails when a `TRACKR_*`
 variable is undocumented or a documented `just` recipe does not exist. Adding a configuration
 knob is *meant* to fail that suite until the wiki is updated — the mechanism working, not an
-obstacle to route around.
+obstacle to route around. `just docs::check` fails on a broken link, or a page `_Sidebar.md` lacks.
 
 Rationale and rejected alternatives: [05-documentation.md](docs/decisions/05-documentation.md).
 
@@ -278,6 +281,9 @@ task board (§9), one per task that settles something worth recording.
 - [19-droidctl.md](docs/decisions/19-droidctl.md) — `droidctl` for every device: why no recipe wraps
   it, why the emulator is the default target and the phone is only ever named, one server address
   for both, and why the .NET SDK is not pinned.
+- [20-wikictl.md](docs/decisions/20-wikictl.md) — `wikictl` for the wiki: why CI publishes it and no
+  one else, what became of an edit in the web UI, why the GitHub wiki is checked and not published,
+  and what the docs tests keep.
 
 ---
 
@@ -566,8 +572,8 @@ What is a constraint rather than a how-to:
 - **`just` holds verbs; `scripts/` holds steps.** The justfiles carry build / run / test /
   clean / up / down and little else, deliberately — a task runner listing sixty recipes is one
   nobody reads. Everything finer-grained is a subcommand of a script, each of which prints its
-  own help when run with no arguments: `server.sh` (the dev stack and EF migrations) and
-  `board.py` (the task board). `just help` lists everything.
+  own help when run with no arguments: `server.sh` (the dev stack and EF migrations), `board.py`
+  (the task board) and `wiki.sh` (the wiki's check). `just help` lists everything.
   This is a rule rather than a preference because a shebang recipe is written to a temporary file
   before it runs, so `$1` inside one is **not** what the caller passed to `just` — a trap that has
   already caused a real bug here. **A recipe whose body runs past a few lines means the logic is in

@@ -127,7 +127,7 @@ while a logged item's are **totals for the quantity eaten**. The multiplication 
 the entry is saved.
 
 `GET /api/nutrients` returns this whole set, ordered, and is what a client caches to render display
-names and units — see [API Reference](API-Reference).
+names and units — see [API Reference](API-Reference.md).
 
 ### Recipes report less than you might expect, on purpose
 

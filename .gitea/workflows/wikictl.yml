@@ -1,0 +1,107 @@
+# Checks this repository's wiki on every push and, on the default branch, publishes it.
+# Written by `wikictl init` (wikictl 0.62.0), and yours to edit: init never changes a file that is
+# there.
+#
+# NOTHING TO SET FIRST: no secret and no variable. Publishing uses the job's own token, which Gitea
+# makes for each run and which may write this repository's wiki alone.
+#
+# THE IMAGE is the owner's own, and may not be there to pull from elsewhere. On trouble with it, see
+# wikictl's manual, "Installing".
+#
+# IT IS `latest`, in both jobs: wikictl's newest release. So nothing here has to be moved, and a run
+# can fail with no change here, when a newer wikictl finds more in the wiki: its log says what to fix.
+#
+# TO STAY ON ONE VERSION, or to back out of a release that is broken, name it in both `image:` lines,
+# X.Y.Z in place of `latest`. The last run that passed says which, in its `Checkout` step's log. Go
+# back to `latest` as soon as a newer release has the fix.
+#
+# WHEN A RUN FAILS, its log says why. The exit status: 1, the wiki has errors; 2, the config or a
+# setting; 3, a tool, git or Gitea failed; 4, the wiki holds commits wikictl did not make, an edit in
+# the browser or the pages it had before, and nothing was overwritten. For 4, carry what should stay
+# into the wiki's folder here, then set `adopt` in .wikictl.toml to the wiki's newest commit.
+#
+# ON EVERY PUSH, whichever files it changes: pages link to files outside the wiki's folder and embed
+# them, so a change to any file can break a link or put a page out of date. Don't narrow it with
+# `paths`, a list that would have to follow every page. `paths-ignore` is for files that no page
+# shows, a task board's for instance: a push of those alone starts no run, so it is not checked.
+#
+# ONE JOB A RUN, so it waits for a runner once: on a push to the default branch `publish`, which
+# checks and then publishes, and on anything else `check`, which only checks. The two `if:` lines are
+# opposites. Change both, or a run has both jobs, or neither and checks nothing.
+#
+# IN PUSH ORDER: one run at a time on each branch. A push while one runs waits for it, and a newer
+# push takes the place of one still waiting, so the wiki ends at the newest push's pages.
+name: wikictl
+
+on:
+  push:
+    branches: ['**']        # every branch, and no tag
+    # A push of the task board (tasks/README.md) or .claude/ alone starts no run: no page links there.
+    # Delete a line once a page links to its files.
+    paths-ignore:
+      - 'tasks/**'
+      - '.claude/**'
+
+concurrency:
+  group: wikictl-${{ github.ref }}
+  cancel-in-progress: false
+
+# What the jobs' own token may do, unless a job says more (`publish`).
+permissions:
+  contents: read
+
+jobs:
+  # Any run but a push to the default branch: another branch's, or a pull request's or a scheduled
+  # one, should you add them above.
+  check:
+    if: github.event_name != 'push' || github.ref != format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    container:
+      image: git.matthewgreen.gg/pkgs/wikictl:latest
+    steps:
+      # The pushed commit, with the image's git: the image has no Node, so no `uses:` step runs.
+      - name: Checkout
+        env:
+          TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          set -eu
+          git init -q .
+          git remote add origin "${GITHUB_SERVER_URL%%://*}://x-access-token:${TOKEN}@${GITHUB_SERVER_URL#*://}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+          wikictl --version
+
+      - name: Check
+        run: wikictl check --format human
+
+  # A push to the default branch. A step that fails ends the job, so nothing is published unless the
+  # check has passed. The check runs beside a token that may write the wiki, and what is on the
+  # default branch is trusted with it: whoever can push there can change this file too.
+  publish:
+    if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    container:
+      image: git.matthewgreen.gg/pkgs/wikictl:latest
+    permissions:
+      contents: read
+      wiki: write
+    steps:
+      - name: Checkout
+        env:
+          TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          set -eu
+          git init -q .
+          git remote add origin "${GITHUB_SERVER_URL%%://*}://x-access-token:${TOKEN}@${GITHUB_SERVER_URL#*://}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+          wikictl --version
+
+      - name: Check
+        run: wikictl check --format human
+
+      # GITEA_WIKI_TOKEN is the variable the config's remote reads its token from.
+      - name: Publish
+        env:
+          GITEA_WIKI_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: wikictl publish --format human

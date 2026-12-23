@@ -1,0 +1,41 @@
+# wikictl's configuration, written by `wikictl init` (wikictl 0.62.0) and ours to edit: what it checks
+# in wiki/ and where the pages go (docs/decisions/20-wikictl.md). Every key has a default, so it holds
+# only what this repository needs; `wikictl schema` lists every key, and `wikictl doctor` checks what
+# they say.
+
+# The host `wikictl publish` sends the wiki to, which is all that CI runs. `wikictl check` builds the
+# pages for both hosts below, so a link that only one of them would break fails before it is published.
+default_remote = "gitea"
+
+[wiki]
+# The wiki's own _Sidebar.md, and every page is in it.
+sidebar = "file"
+page_not_in_sidebar = "error"
+# `just docs::api` writes it, and Trackr.Api.Tests holds it to that, so no formatter may touch it. Its
+# links are checked, and it is published, as any page is.
+generated = ["API-Reference.md"]
+
+[remotes.gitea]
+kind = "gitea"
+url = "https://git.matthewgreen.gg"
+repo = "mgreen/trackr"
+branch = "master"
+# The wiki's newest commit when wikictl took it over (task 058), read on 2026-12-23 with
+#   git ls-remote https://git.matthewgreen.gg/mgreen/trackr.wiki.git HEAD
+# It and the 7 before it were published by hand. Once wikictl has published, this line does nothing,
+# until an edit made in the wiki's web UI is carried into wiki/ and the wiki's newest commit named here.
+adopt = "8148abc458422fd3376ee947677ada172ea4c6f5"
+
+# Checked, not published: its wiki stays as it was until this is done.
+#   1. A GitHub token that may write greenmatthew/trackr's contents, as a secret of the Gitea
+#      repository. Gitea refuses a name that starts with GITHUB_ or GITEA_: WIKI_TOKEN_FOR_GITHUB.
+#   2. In .gitea/workflows/wikictl.yml, the Publish step: GITHUB_WIKI_TOKEN beside GITEA_WIKI_TOKEN,
+#      from that secret, and `wikictl publish --all --format human`.
+#   3. Here: `publish = false` out, and `adopt = "<sha>"` in, the newest commit of that wiki:
+#        git ls-remote https://github.com/greenmatthew/trackr.wiki.git HEAD
+[remotes.github]
+kind = "github"
+url = "https://github.com"
+repo = "greenmatthew/trackr"
+branch = "master"
+publish = false

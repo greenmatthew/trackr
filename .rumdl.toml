@@ -1,0 +1,6 @@
+# rumdl's own config, which `wikictl check` and `wikictl fix` read from the repository's root.
+#
+# The pages are written to 100 columns, as CLAUDE.md and the code's comments are; rumdl's default of
+# 80 would warn of most lines. A warning fails nothing, and no line is wrapped anew.
+[MD013]
+line-length = 100

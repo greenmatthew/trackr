@@ -4,7 +4,7 @@
 
 Every route Trackr serves, generated from the API itself. Routes are relative to your server's address — `frontend` proxies everything under `/api/` to the backend.
 
-Two authentication schemes reach these endpoints: the website sends an HttpOnly session cookie, and the Android app sends a bearer token. See [Accounts and 2FA](Accounts-and-2FA).
+Two authentication schemes reach these endpoints: the website sends an HttpOnly session cookie, and the Android app sends a bearer token. See [Accounts and 2FA](Accounts-and-2FA.md).
 
 > **Response bodies are not listed.** The handlers return `IResult` and declare no response type, so the OpenAPI document does not know their shapes and neither does this page. The request bodies and schemas below are complete. For what a response actually contains, read the DTOs in `Trackr.Shared` — they are the same types the clients deserialise into.
 

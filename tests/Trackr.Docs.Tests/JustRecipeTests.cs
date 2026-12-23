@@ -51,7 +51,7 @@ public sealed class JustRecipeTests
     {
         Assert.NotEmpty(DocumentedRecipes());
         Assert.Contains("dev", JustRecipes.Names);
-        Assert.Contains("docs::publish", JustRecipes.Names);
+        Assert.Contains("docs::api", JustRecipes.Names);
     }
 
     /// <summary>

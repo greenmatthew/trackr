@@ -31,6 +31,10 @@ security misunderstanding for a constraint.
 
 ## The wiki is published from this repository, not cloned into it
 
+*How it is published is superseded by [20-wikictl.md](20-wikictl.md): CI publishes, with `wikictl`, and
+an edit in the web UI stops the next publish instead of being overwritten. That the pages live here
+stands.*
+
 `wiki/` holds ordinary tracked files, and `just docs::publish` copies them to
 `<repo>.wiki.git` on each host. The wiki repositories are a **publishing target, not a source
 of truth**.
@@ -56,6 +60,8 @@ Recorded so they are not revisited:
   to reason about for something as low-stakes as a docs folder.
 
 ### Publishing targets are derived, not listed
+
+*Superseded by [20-wikictl.md](20-wikictl.md): `.wikictl.toml` lists them.*
 
 The wiki URLs come from this repository's own `all` remote with `.git` swapped for
 `.wiki.git`. There is deliberately no second list of wiki remotes to keep in step: adding a

@@ -11,7 +11,7 @@ decides what is reachable.
 | `frontend` | nginx. Serves the web app's static files and reverse-proxies `/api/` to the backend. This is the only service your reverse proxy talks to, and the address the Android app points at. |
 | `backend` | The ASP.NET Core API — accounts, and later the food-logging cascade. Plain HTTP on 8080, internal network only. |
 | `db` | PostgreSQL 18, with a persistent named volume. |
-| `ollama` | The local vision model that reads food photos. Internal network only — it has no authentication of its own, so it must never be exposed. See [Ollama Setup](Ollama-Setup). |
+| `ollama` | The local vision model that reads food photos. Internal network only — it has no authentication of its own, so it must never be exposed. See [Ollama Setup](Ollama-Setup.md). |
 | `ollama-init` | Downloads the model once and exits. It shows as **exited**, which is success rather than a failed container. |
 
 `frontend` joins both the internal network and your reverse proxy's external network.
@@ -30,7 +30,7 @@ itself — there is no registry involved.
    and your reverse proxy is attached to it.
 4. Point the reverse proxy at the `frontend` service on port 80.
 
-Every other setting is optional — see [Configuration](Configuration).
+Every other setting is optional — see [Configuration](Configuration.md).
 
 ## Deploying with plain Docker Compose
 
@@ -56,7 +56,7 @@ itself serves plain HTTP.
 The single most effective thing you can do for a personal tool is to keep the login off the
 public internet entirely — reach it over VPN or LAN only, or gate it at the reverse proxy.
 That makes brute-force concerns nearly moot on its own, on top of the account lockout and
-rate limiting described in [Accounts and 2FA](Accounts-and-2FA).
+rate limiting described in [Accounts and 2FA](Accounts-and-2FA.md).
 
 ## Health endpoints
 
@@ -74,5 +74,5 @@ a signed-in user.
 Migrations apply themselves at startup. There is a single replica, so there is no migration
 race and a redeploy needs no extra step: pull, rebuild, restart.
 
-Before upgrading, read [Backup and Restore](Backup-and-Restore) — particularly the part about
+Before upgrading, read [Backup and Restore](Backup-and-Restore.md) — particularly the part about
 the data-protection keys, which live in the database and are easy to lose by accident.

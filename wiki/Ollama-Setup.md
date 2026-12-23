@@ -5,7 +5,7 @@ not resolve it. It is the only AI in Trackr, it runs on your own hardware, and n
 leaves the machine.
 
 Everything on this page is configured with the `TRACKR_OLLAMA_*` variables in
-[Configuration](Configuration).
+[Configuration](Configuration.md).
 
 ## Why the container stays up but the model does not
 
@@ -140,6 +140,6 @@ guess.
 
 ## See also
 
-- [Configuration](Configuration) — the `TRACKR_OLLAMA_*` variables
-- [Self-Hosting](Self-Hosting) — what else is in the stack
-- [Troubleshooting](Troubleshooting) — analyses that time out or run out of room
+- [Configuration](Configuration.md) — the `TRACKR_OLLAMA_*` variables
+- [Self-Hosting](Self-Hosting.md) — what else is in the stack
+- [Troubleshooting](Troubleshooting.md) — analyses that time out or run out of room

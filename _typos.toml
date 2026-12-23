@@ -1,0 +1,4 @@
+# typos' own config, which `wikictl check` reads from the repository's root: the words of wiki/ that it
+# does not know and that are right.
+[default.extend-words]
+mis = "mis" # "a mis-scanned code"

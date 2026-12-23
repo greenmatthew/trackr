@@ -42,8 +42,10 @@ help:
     @echo ""
     @echo "    scripts/server.sh     the dev stack, its logs and database, and EF migrations"
     @echo "    scripts/board.py      the task board: validate, list, ready, next, new, move, show"
+    @echo "    scripts/wiki.sh       the wiki's check, skipped where wikictl is not installed"
     @echo ""
     @echo "The emulator, the phone and the installed app are droidctl's: droidctl --help"
+    @echo "The wiki is wikictl's, and CI publishes it: wikictl --help"
 
 # --- everyday workflow ----------------------------------------------------------------------
 # The three recipes below are all most sessions need. Everything else is in the modules.
@@ -74,12 +76,14 @@ stop:
 build:
     dotnet build Trackr.slnx
 
-# The board, then docs: they are the fastest checks and need nothing, so a broken task file or a
-# stale wiki page is reported in seconds rather than after Docker has pulled and started Postgres.
+# The board, then the wiki and docs: they are the fastest checks and need no Docker, so a broken task
+# file or a stale wiki page is reported in seconds rather than after Postgres has been pulled and
+# started. The wiki's check is skipped, out loud, where wikictl is not installed.
 
-# The board and every test suite. The API tests need Docker; the rest need nothing.
+# The board, the wiki and every test suite. The API tests need Docker; the rest need nothing.
 test:
     just board
+    just docs::check
     just docs::test
     just mobile::test
     just server::test

@@ -9,7 +9,7 @@ You are reaching the deployed app over plain HTTP. Outside Development the sessi
 marked `Secure`; the browser accepts it and then silently refuses to send it back over HTTP,
 so you land back on the login page with no error.
 
-Reach it over HTTPS. See [Self-Hosting](Self-Hosting).
+Reach it over HTTPS. See [Self-Hosting](Self-Hosting.md).
 
 ## The Android app cannot sign in, but the website can
 
@@ -17,7 +17,7 @@ Almost always one of three things:
 
 1. **The account does not exist.** Create it first — either in a browser, or from the app's
    own sign-in screen via *No account yet? Create one*. See
-   [Accounts and 2FA](Accounts-and-2FA).
+   [Accounts and 2FA](Accounts-and-2FA.md).
 2. **Wrong address.** The dev stack is `http://localhost:8000` on the emulator and on a phone,
    once `just mobile::run` or `droidctl reverse` has tunnelled the port. `10.0.2.2` means this
    machine on the emulator only. Anywhere else, use your deployed HTTPS server.
@@ -69,7 +69,7 @@ no build flag for this.
 ## The stack will not start
 
 `POSTGRES_PASSWORD` is unset. The stack refuses rather than starting with a default — see
-[Configuration](Configuration).
+[Configuration](Configuration.md).
 
 If it starts and then restarts in a loop, check `docker compose logs backend`. The most
 common cause is the database not being reachable, which the liveness probe deliberately
@@ -79,7 +79,7 @@ tolerates so a database blip does not restart the API.
 
 The data-protection keys were regenerated. They live in Postgres precisely so this does not
 happen — if it did, the database was reset or restored from a different dump. See
-[Backup and Restore](Backup-and-Restore).
+[Backup and Restore](Backup-and-Restore.md).
 
 ## Password reset emails never arrive
 
@@ -89,7 +89,7 @@ By default they are not sent at all — the link goes to the backend log:
 docker compose logs backend | grep -A3 "was not sent"
 ```
 
-Set `TRACKR_EMAIL_PROVIDER=Smtp` to send real mail. See [Configuration](Configuration).
+Set `TRACKR_EMAIL_PROVIDER=Smtp` to send real mail. See [Configuration](Configuration.md).
 
 ## Reset or invite links have the wrong hostname
 
@@ -108,7 +108,7 @@ locks an account for 15 minutes, and wrong 2FA codes count too.
 ## Locked out with no authenticator and no recovery codes
 
 There is no back door. You need database access to clear the account's 2FA state directly.
-See [Accounts and 2FA](Accounts-and-2FA).
+See [Accounts and 2FA](Accounts-and-2FA.md).
 
 ## Every meal log says the vision model is still downloading
 
@@ -139,7 +139,7 @@ pictures plus the instructions can exceed the model's context window.
 
 Send fewer photos, raise `TRACKR_OLLAMA_CONTEXT_LENGTH` (which costs RAM), or lower
 `TRACKR_OLLAMA_MAX_IMAGE_EDGE` (which costs the model's ability to read small print — below about
-768 pixels it cannot read a label at all). See [Ollama Setup](Ollama-Setup).
+768 pixels it cannot read a label at all). See [Ollama Setup](Ollama-Setup.md).
 
 ## Analyses are slow when more than one person logs a meal
 
@@ -155,7 +155,7 @@ starts causing timeouts, the answer is a faster model rather than more paralleli
 
 `droidctl doctor` names what this machine lacks, each with its fix. For a phone, run
 `droidctl phone setup` again: it says the one thing that is in the way. See
-[Testing the Android App](Testing-the-Android-App).
+[Testing the Android App](Testing-the-Android-App.md).
 
 ### The API tests stop at "You must install or update .NET"
 
@@ -182,4 +182,4 @@ always aborts on launch. Trackr sets the property; if you removed it, put it bac
 ### A build fails with a confusing JDK error
 
 .NET for Android needs **JDK 17** specifically. Newer JDKs fail with messages that do not
-mention the version. See [Development Environment](Development-Environment).
+mention the version. See [Development Environment](Development-Environment.md).

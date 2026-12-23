@@ -27,7 +27,7 @@ just mobile::build Release    # Release APK
 ```
 
 Or by hand, with the environment from
-[Development Environment](Development-Environment) exported:
+[Development Environment](Development-Environment.md) exported:
 
 ```bash
 dotnet build src/Trackr.Mobile -c Debug -p:AndroidPackageFormat=apk
@@ -35,7 +35,7 @@ dotnet build src/Trackr.Mobile -c Debug -p:AndroidPackageFormat=apk
 
 The APK lands at:
 
-```
+```text
 src/Trackr.Mobile/bin/Debug/net10.0-android/gg.matthewgreen.trackr-Signed.apk
 ```
 
@@ -48,7 +48,7 @@ Debug builds set `EmbedAssembliesIntoApk`. Without it, .NET for Android uses **F
 Deployment**, which leaves the managed assemblies *outside* the APK for `dotnet run` to push
 separately over adb. The resulting file installs without complaint and then aborts on launch:
 
-```
+```text
 No assemblies found in '/data/user/0/gg.matthewgreen.trackr/files/.__override__/x86_64'
 ```
 
@@ -95,7 +95,7 @@ against `:memory:` rather than as a substitute — which is why that code lives 
 
 What they cannot tell you is whether SQLite's *native* library loads on a device. That is a
 separate fact from the build succeeding; see
-[Testing the Android App](Testing-the-Android-App).
+[Testing the Android App](Testing-the-Android-App.md).
 
 ## Database migrations
 

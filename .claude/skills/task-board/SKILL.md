@@ -45,13 +45,15 @@ under `tasks/in-progress/`, so list its `backlog/` and `done/` paths instead.
 - A task that cannot go further until the **user** acts goes to `needs-user/` — see below.
 
 ## Finish a task
-1. **`just test` green** — it validates the board, then runs the docs, mobile and API suites. Then
+1. **`just test` green** — it validates the board, checks the wiki, then runs the docs, mobile and
+   API suites. Then
    the tier the change needs (CLAUDE.md §11): anything under `src/Trackr.Mobile*` is built and seen
    on the emulator (`droidctl ui --labels` prints the screen's text); anything the API serves is hit
    on the running dev stack (`just server::up`). Write what you saw under `## Notes`.
 2. **The docs that are generated or tested move with the code** (CLAUDE.md §0): an endpoint change
    reruns `just docs::api`; a new `TRACKR_*` variable or `just` recipe is documented in `wiki/` in
-   the same commit, or `just docs::test` fails.
+   the same commit, or `just docs::test` fails. After an edit to `wiki/`, `wikictl fix --format human`
+   and read `git diff wiki/`: a page links another by its file, `Configuration.md`.
 3. Tick the `## Done when` boxes; add notes (measurements, deviations, follow-up task ids).
 4. **One commit per task**, in one chain:
    `just board move <id> done && just board && git commit --only -F msg -- <every path this task touched, both task paths included>`.
@@ -60,7 +62,8 @@ under `tasks/in-progress/`, so list its `backlog/` and `done/` paths instead.
      `none - needs phone`. Name the highest one actually reached, never the one it should pass.
    - `Co-Authored-By: <the model doing the work> <noreply@anthropic.com>`
    - `Claude-Session: <URL>` — both values are in the session's attribution note; never guess them.
-5. **Never `git push`, and never `just docs::publish`.** Both publish, and the user does that.
+5. **Never `git push`**: the user does that, or the manager. **Never `wikictl publish` without
+   `--dry-run`, nor `--adopt`**: CI publishes the wiki, from the pushed commit.
 6. If only the user's phone or server can confirm the change works, it does not sit in `done/`
    waiting to be forgotten: `just board move <id> needs-user` with a `## Waiting on you`, in a
    `[board]` commit.

@@ -27,7 +27,8 @@ Filed from the survey of the otter, nautilus, nudge and dnd-near boards on 2026-
 Sources: otter's and nudge's `check.yml`; nautilus 008 and 276 (and rejected 103, 272, 273);
 dnd-near 195, 197 and its D19, D23.
 
-- Today trackr has no `.gitea/` at all. Portainer builds whatever master holds.
+- `.gitea/workflows/` holds one workflow, the wiki's (task 058), and no gate. Portainer builds whatever
+  master holds.
 - Pitfalls:
   - Gitea's API and Actions pages sit behind a Cloudflare challenge, so an agent cannot read runs
     (nautilus 008).
@@ -35,6 +36,5 @@ dnd-near 195, 197 and its D19, D23.
     found tests that pass on 24 cores and fail on few (`taskset -c 0` finds them).
   - A Portainer prune deleted a host-only CI image and broke every job (nautilus 272, 274).
   - Two workflows from one push released before the gate finished (nautilus 276).
-- Worth doing in the same breath: `just docs::publish` publishes the **working tree**
-  (`just/docs.just`, `_sync`), so uncommitted pages can go live. Nautilus (D37) and nudge publish the
-  wiki from a workflow on the pushed commit instead.
+- The wiki, which this note once asked to publish from a workflow on the pushed commit, is: task 058.
+  `just test` checks it too where `wikictl` is installed, and says that it skipped where it is not.
